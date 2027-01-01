@@ -63,6 +63,28 @@ test('builds the app licence, bundled packages (sorted) and native libraries', (
   expect(result.native).toEqual(native);
 });
 
+test('lists a package once when the same version is bundled from two folders', () => {
+  const root = fakeProject();
+  const nested = path.join(root, 'node_modules', 'gamma', 'node_modules');
+  fs.cpSync(path.join(root, 'node_modules', 'alpha'), path.join(nested, 'alpha'), { recursive: true });
+  fs.cpSync(path.join(root, 'node_modules', 'alpha'), path.join(nested, 'other', 'node_modules', 'alpha'), { recursive: true });
+  fs.writeFileSync(
+    path.join(nested, 'other', 'node_modules', 'alpha', 'package.json'),
+    JSON.stringify({ name: 'alpha', version: '2.0.0', license: 'MIT' }),
+  );
+  const result = buildLicenses({
+    rootDir: root,
+    packages: [
+      { name: 'alpha', dir: 'node_modules/alpha' },
+      { name: 'alpha', dir: 'node_modules/gamma/node_modules/alpha' },
+      { name: 'alpha', dir: 'node_modules/gamma/node_modules/other/node_modules/alpha' },
+    ],
+    native: [],
+    appLicense: '',
+  });
+  expect(result.packages.map((p) => p.version)).toEqual(['1.0.0', '2.0.0']);
+});
+
 test('main writes the JSON from a source map, the repo LICENSE and the native list', () => {
   const root = fakeProject();
   fs.mkdirSync(path.join(root, 'scripts'));
