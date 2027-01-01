@@ -4,7 +4,7 @@ Everything below runs inside `source/`, except the GitHub Actions notes at the e
 
 ## Prerequisites
 
-- Node.js 20+ (developed with Node 22)
+- Node.js 22.13+ (CI and development use Node 26, the current LTS)
 - Android Studio with an Android SDK, or an EAS account for cloud builds
 - An Android phone with Bluetooth LE and GPS. Emulators have no Bluetooth or real GNSS, so
   sharing and satellite counts need real hardware (two phones to test sharing).
