@@ -45,9 +45,16 @@ function licenseFor(rootDir, pkgRef) {
 }
 
 function buildLicenses({ rootDir, packages, native, appLicense }) {
+  // npm can install one version in several folders; list it once.
+  const unique = new Map();
+  for (const p of [...packages].sort((a, b) => a.name.localeCompare(b.name))) {
+    const entry = licenseFor(rootDir, p);
+    const key = `${entry.name}@${entry.version}`;
+    if (!unique.has(key)) unique.set(key, entry);
+  }
   return {
     app: appLicense,
-    packages: [...packages].sort((a, b) => a.name.localeCompare(b.name)).map((p) => licenseFor(rootDir, p)),
+    packages: [...unique.values()],
     native,
   };
 }
