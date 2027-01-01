@@ -38,3 +38,15 @@ Open work, roughly in priority order. Move items to `Done.md` when finished.
       branches" (the cleanup workflow already deletes merged branches).
 - [ ] Android tests for the Kotlin module (`GnssMonitor.kt`, `ShareServer.kt`); not covered by the Jest suite.
 - [ ] Try importing a real geocaching.com pocket-query GPX and a GPX exported from a Garmin unit.
+
+## Dependency audit, 2027-01-01 (`work/Monthly_Dependency_Audit_2027_01`)
+Applied: Expo 58.1.5, Expo Router 58.1.2, React Native 0.88.2 and the other packages Expo SDK 58 expects; MapLibre,
+fast-xml-parser, Testing Library and type packages to latest; CI from Node 22 (end of life 2027-04-30) to Node 26 LTS.
+- [ ] Before merging: install the PR build on a phone and check the map, compass, nearby sharing and the
+      Open-source licences page. The Jest suite does not cover native code.
+- [ ] ESLint 10 (breaking major; ESLint 9 is no longer supported): wait until `eslint-plugin-react`, which
+      `eslint-config-expo` uses, accepts it.
+- [ ] TypeScript 7 (breaking major): wait until `typescript-eslint` (now `<6.1.0`) and Expo accept it.
+- [ ] React Native 0.89 and React 19.3.1: come with a later Expo SDK; do not install them separately.
+- [ ] `react-native-svg` 15.16.2: Expo SDK 58 pins 15.16.0.
+- Checked, no change needed: JDK 17 (still what Expo and React Native recommend), GitHub Actions (all on their latest major).
